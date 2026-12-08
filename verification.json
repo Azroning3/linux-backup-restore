@@ -1,0 +1,57 @@
+{
+  "tool": "restic 0.18.1 compiled with go1.25.0 on linux/amd64",
+  "scenario": "synthetic SQLite service and local Restic repository",
+  "snapshots": {
+    "baseline": "5f46cff9c81a756328d5f1d5ec82dd0c12cafefcb084ffc76a06fb4ac5e6ed0a",
+    "selected_recovery_point": "4f6d3ec0aa865ab782f004c13de6567af8c8c34bf2c9645c88d32c660c5b65cc"
+  },
+  "timings_seconds": {
+    "baseline_backup": 0.905,
+    "recovery_point_backup": 0.677,
+    "restore_and_verification": 0.844
+  },
+  "checks": {
+    "repository_check_read_data": "pass",
+    "wrong_password_rejected": true,
+    "disposable_source_and_staging_removed_before_restore": true,
+    "files_matching_sha256_size_and_mode": 4,
+    "bytes_restored": 8396908,
+    "sqlite_integrity_check": "ok",
+    "live_ticket_ids_before_loss": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "restored_ticket_ids": [
+      1,
+      2,
+      3
+    ],
+    "post_snapshot_ticket_ids_missing": [
+      4
+    ]
+  },
+  "restored_files": {
+    "assets/notes.txt": {
+      "sha256": "65a88db52e40c43e216767222cc07fee2d7f3bcb184dde62f960de0403f7e52f",
+      "bytes": 49,
+      "mode": "0o664"
+    },
+    "assets/settings.json": {
+      "sha256": "0b08aaa58336eb50c8f790cd067eacef879c43a675320ded306c1a4850842d99",
+      "bytes": 59,
+      "mode": "0o640"
+    },
+    "assets/upload.bin": {
+      "sha256": "ac6544d7b5271524874dc5bf1aa0459afb7a1abcea8b613a39a02749b441f743",
+      "bytes": 8388608,
+      "mode": "0o664"
+    },
+    "tickets.sqlite3": {
+      "sha256": "e5de0daf5144e1a22001e978368442942f76e442af25de9e1b1e18f7838b6421",
+      "bytes": 8192,
+      "mode": "0o644"
+    }
+  }
+}
